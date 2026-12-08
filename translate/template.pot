@@ -1,0 +1,86 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Modern Clock package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Modern Clock\n"
+"Report-Msgid-Bugs-To: https://github.com/Intaria/desktop-clock-widget/issues\n"
+"POT-Creation-Date: 2026-12-08 08:32+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/contents/config/config.qml:5
+msgid "Appearance"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:62
+msgid "Date"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:82
+msgid "Date format"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:39
+msgid "Day"
+msgstr ""
+
+#: package/contents/ui/ColorDialog.qml:3 package/contents/ui/ColorDial.qml:13
+msgid "Font Color"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:51
+#: package/contents/ui/configAppearance.qml:74
+#: package/contents/ui/configAppearance.qml:106
+msgid "Font Size"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:31
+msgid "Font family"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:55
+#: package/contents/ui/configAppearance.qml:78
+#: package/contents/ui/configAppearance.qml:110
+msgid "Letter Spacing"
+msgstr ""
+
+#: package/contents/ui/ColorDialog.qml:21
+msgid "Select a color"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:66
+msgid "Show Date"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:43
+msgid "Show Day"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:98
+msgid "Show Time"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:122
+msgid "Style Character"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:35
+msgid "System font"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:94
+msgid "Time"
+msgstr ""
+
+#: package/contents/ui/configAppearance.qml:114
+msgid "Use 24 hour format"
+msgstr ""

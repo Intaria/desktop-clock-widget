@@ -8,21 +8,11 @@ import org.kde.plasma.plasma5support as Plasma5Support
 
 PlasmoidItem {
     id: root
-    
-    
+
     // setting background as transparent with a drop shadow
     Plasmoid.backgroundHints: PlasmaCore.Types.ShadowBackground | PlasmaCore.Types.ConfigurableBackground
-    
-    // loading fonts
-    FontLoader {
-        id: font_anurati
-        source: "../fonts/Anurati.otf"
-    }
-    FontLoader {
-        id: font_poppins
-        source: "../fonts/Poppins.ttf"
-    }
-    
+
+    property date now: new Date()
 
     // setting preferred size
     preferredRepresentation: fullRepresentation
@@ -42,23 +32,11 @@ PlasmoidItem {
             intervalAlignment: Plasma5Support.Types.AlignToMinute
             interval: 60000
 
-            property bool use24HourFormat: plasmoid.configuration.use_24_hour_format
-            property string timeCharacter: plasmoid.configuration.time_character
-            property string dateFormat: plasmoid.configuration.date_format
-            
-            onUse24HourFormatChanged: dataChanged()
-            onTimeCharacterChanged: dataChanged()
-            onDateFormatChanged: dataChanged()
-
             onDataChanged: {
-                var time_format = use24HourFormat ? "hh:mm" : "hh:mm AP"
-                var curDate = dataSource.data["Local"]["DateTime"]
-                display_day.text = Qt.formatDate(curDate, "dddd").toUpperCase()
-                display_date.text = Qt.formatDate(curDate, dateFormat).toUpperCase()
-                display_time.text = timeCharacter + " " + Qt.formatTime(curDate, time_format) + " " + timeCharacter
+                var local = dataSource.data["Local"];
+                if (local && local["DateTime"])
+                    root.now = local["DateTime"];
             }
-
-            
         }
 
         // Main Content
@@ -72,49 +50,52 @@ PlasmoidItem {
             // The day ("Tuesday", "Wednesday" etc..)
             PlasmaComponents.Label {
                 id: display_day
-                
+
                 // visible
                 visible: plasmoid.configuration.show_day
+                text: root.now.toLocaleString(Qt.locale(), "dddd").toUpperCase()
 
                 // font settings
                 font.pixelSize: plasmoid.configuration.day_font_size
                 font.letterSpacing: plasmoid.configuration.day_letter_spacing
-                font.family: font_anurati.name
+                font.family: plasmoid.configuration.font_family || Qt.application.font.family
                 color: plasmoid.configuration.day_font_color
                 anchors.horizontalCenter: parent.horizontalCenter
-                horizontalAlignment: Text.AlignHCenter 
+                horizontalAlignment: Text.AlignHCenter
             }
 
             // The Date
             PlasmaComponents.Label {
                 id: display_date
 
-                // visibility
+                // visible
                 visible: plasmoid.configuration.show_date
+                text: root.now.toLocaleString(Qt.locale(), plasmoid.configuration.date_format).toUpperCase()
 
                 // font settings
                 font.pixelSize: plasmoid.configuration.date_font_size
                 font.letterSpacing: plasmoid.configuration.date_letter_spacing
-                font.family: font_poppins.name
+                font.family: plasmoid.configuration.font_family || Qt.application.font.family
                 color: plasmoid.configuration.date_font_color
-                horizontalAlignment: Text.AlignHCenter
                 anchors.horizontalCenter: parent.horizontalCenter
+                horizontalAlignment: Text.AlignHCenter
             }
 
             // The Time
             PlasmaComponents.Label {
                 id: display_time
 
-                // visibility
+                // visible
                 visible: plasmoid.configuration.show_time
+                text: plasmoid.configuration.time_character + " " + Qt.formatTime(root.now, plasmoid.configuration.use_24_hour_format ? "hh:mm" : "hh:mm AP") + " " + plasmoid.configuration.time_character
 
                 // font settings
                 font.pixelSize: plasmoid.configuration.time_font_size
-                font.family: font_poppins.name
+                font.family: plasmoid.configuration.font_family || Qt.application.font.family
                 color: plasmoid.configuration.time_font_color
                 font.letterSpacing: plasmoid.configuration.time_letter_spacing
-                horizontalAlignment: Text.AlignHCenter
                 anchors.horizontalCenter: parent.horizontalCenter
+                horizontalAlignment: Text.AlignHCenter
             }
         }
     }

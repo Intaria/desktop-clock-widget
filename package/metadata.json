@@ -2,8 +2,8 @@
     "KPlugin": {
         "Authors": [
             {
-                "Email": "prayagjain2@gmail.com",
-                "Name": "Prayag Jain"
+                "Email": "me@kaminari.pro",
+                "Name": "Maxim Kuznetsov"
             }
         ],
         "Category": "Date and Time",
@@ -13,7 +13,7 @@
         "License": "GPLv3",
         "Name": "Modern Clock",
         "Version": "1.0.0",
-        "Website": "https://github.com/prayag2/kde_modernclock"
+        "Website": "https://github.com/Intaria/desktop-clock-widget"
         
     },
     "X-Plasma-API-Minimum-Version": "6.0",

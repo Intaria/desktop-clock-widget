@@ -23,8 +23,18 @@ Kirigami.ScrollablePage {
     property alias cfg_time_character: timeCharacter.text
     property alias cfg_date_format: dateFormat.text
     property alias cfg_date_font_color: dateFontColor.color
+    property alias cfg_font_family: fontFamily.text
 
     Kirigami.FormLayout {
+        RowLayout {
+            Label {
+                text: i18n("Font family")
+            }
+            TextField {
+                id: fontFamily
+                placeholderText: i18n("System font")
+            }
+        }
         Title {
             title: i18n("Day")
         }
